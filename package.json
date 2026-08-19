@@ -1,0 +1,30 @@
+{
+  "name": "zhaizhai",
+  "version": "0.6.8",
+  "type": "module",
+  "description": "摘摘 ZhaiZhai — Obsidian 读书摘抄插件：录入最近阅读的书籍与摘抄卡片，保存到 KnowledgeOS 格式的 Books/ 与 读书卡片/。",
+  "main": "main.js",
+  "scripts": {
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "install:dev": "npm run build && node scripts/install-dev.mjs",
+    "typecheck": "tsc -noEmit -skipLibCheck",
+    "test": "node scripts/test-frontmatter.mts && node scripts/test-thinking-card.mts && node scripts/test-pipeline.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "books",
+    "reading",
+    "notes"
+  ],
+  "author": "phoenine",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.28.1",
+    "obsidian": "^1.7.2",
+    "typescript": "^5.7.2"
+  }
+}

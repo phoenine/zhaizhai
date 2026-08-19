@@ -1,0 +1,163 @@
+/**
+ * Obsidian API 的最小 mock（仅覆盖插件服务用到的部分），
+ * 供 node 集成测试使用。通过 esbuild alias 把 "obsidian" 指到这里。
+ */
+
+export class Notice {
+  message: string;
+  constructor(message: string) {
+    this.message = message;
+    console.log(`[Notice] ${message}`);
+  }
+}
+
+export function normalizePath(path: string): string {
+  return path.replace(/\\/g, "/").replace(/\/{2,}/g, "/").replace(/^\/+|\/+$/g, "");
+}
+
+export class TFile {
+  path: string;
+  basename: string;
+  extension: string;
+  name: string;
+
+  constructor(path: string, basename: string, extension: string, name: string) {
+    this.path = path;
+    this.basename = basename;
+    this.extension = extension;
+    this.name = name;
+  }
+}
+
+export class TFolder {
+  path: string;
+  name: string;
+
+  constructor(path: string) {
+    this.path = path;
+    this.name = path.split("/").pop() ?? path;
+  }
+}
+
+class MemoryVault {
+  files = new Map<string, TFile>();
+  contents = new Map<string, string>();
+
+  constructor(initial: Record<string, string>) {
+    for (const [path, content] of Object.entries(initial)) {
+      this.addFile(path, content);
+    }
+  }
+
+  addFile(path: string, content: string): TFile {
+    const name = path.split("/").pop() ?? path;
+    const basename = name.replace(/\.md$/, "");
+    const extension = name.endsWith(".md") ? "md" : "";
+    const file = new TFile(path, basename, extension, name);
+    this.files.set(path, file);
+    this.contents.set(path, content);
+    return file;
+  }
+
+  getFiles(): TFile[] {
+    return [...this.files.values()];
+  }
+
+  getAbstractFileByPath(path: string): TFile | TFolder | null {
+    const file = this.files.get(path);
+    if (file) return file;
+    return null;
+  }
+
+  async create(path: string, content: string): Promise<TFile> {
+    return this.addFile(path, content);
+  }
+
+  async read(file: TFile): Promise<string> {
+    return this.contents.get(file.path) ?? "";
+  }
+
+  async process(file: TFile, fn: (data: string) => string): Promise<void> {
+    const data = await this.read(file);
+    this.contents.set(file.path, fn(data));
+  }
+}
+
+class MetadataCache {
+  private vault: MemoryVault;
+
+  constructor(vault: MemoryVault) {
+    this.vault = vault;
+  }
+
+  getFileCache(file: TFile): { frontmatter?: Record<string, unknown> } | null {
+    const content = this.vault.contents.get(file.path);
+    if (!content) return null;
+    return { frontmatter: parseFrontmatter(content) };
+  }
+}
+
+export class App {
+  vault: MemoryVault;
+  metadataCache: MetadataCache;
+
+  constructor(files: Record<string, string>) {
+    this.vault = new MemoryVault(files);
+    this.metadataCache = new MetadataCache(this.vault);
+  }
+}
+
+/** 解析插件自身序列化格式的 frontmatter（够用即可，不需要完整 YAML）。 */
+function parseFrontmatter(content: string): Record<string, unknown> {
+  const lines = content.split("\n");
+  if (lines.length === 0 || lines[0].trim() !== "---") return {};
+  const result: Record<string, unknown> = {};
+  let currentKey: string | null = null;
+  const currentList: string[] = [];
+  let inList = false;
+
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.trim() === "---") break;
+    if (/^\s+- /.test(line)) {
+      if (!inList && currentKey !== null) {
+        result[currentKey] = currentList;
+        currentList.length = 0;
+      }
+      inList = true;
+      currentList.push(parseScalar(line.trim().slice(2)));
+      continue;
+    }
+    const match = /^([A-Za-z0-9_]+):\s*(.*)$/.exec(line);
+    if (!match) continue;
+    if (inList && currentKey !== null) {
+      result[currentKey] = [...currentList];
+      currentList.length = 0;
+      inList = false;
+    }
+    currentKey = match[1];
+    const raw = match[2].trim();
+    if (raw === "") {
+      result[currentKey] = undefined;
+    } else {
+      result[currentKey] = parseScalar(raw);
+    }
+  }
+  if (inList && currentKey !== null) {
+    result[currentKey] = [...currentList];
+  }
+  return result;
+}
+
+function parseScalar(raw: string): string | number | boolean {
+  if (raw.startsWith('"') && raw.endsWith('"')) {
+    return JSON.parse(raw);
+  }
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  const num = Number(raw);
+  if (raw.trim() !== "" && Number.isFinite(num) && /^-?\d+(\.\d+)?$/.test(raw)) {
+    return num;
+  }
+  return raw;
+}

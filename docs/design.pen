@@ -1,0 +1,3117 @@
+{
+  "version": "2.17",
+  "children": [
+    {
+      "type": "frame",
+      "id": "Ji0qr",
+      "x": 0,
+      "y": 0,
+      "name": "摘摘 - 书单主页",
+      "clip": true,
+      "width": 420,
+      "height": 572,
+      "fill": "$zz-bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "zmDdw",
+          "name": "Header",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": [
+            16,
+            16,
+            10,
+            16
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Yd8zh",
+              "name": "品牌图标",
+              "width": 34,
+              "height": 34,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 135,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "$zz-accent",
+                    "position": 0
+                  },
+                  {
+                    "color": "#8F6234",
+                    "position": 1
+                  }
+                ]
+              },
+              "cornerRadius": 10,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "lXXKS",
+                  "name": "书图标",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "book-open",
+                  "library": "lucide",
+                  "fill": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "soGst",
+              "name": "品牌文字",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 1,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Y8yUY",
+                  "name": "标题",
+                  "fill": "$zz-text",
+                  "content": "摘摘",
+                  "fontFamily": "$zz-serif",
+                  "fontSize": 18,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "LxiVN",
+                  "name": "副标题",
+                  "fill": "$zz-muted",
+                  "content": "读书摘抄",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "TJRsg",
+              "name": "刷新按钮",
+              "width": 28,
+              "height": 28,
+              "fill": "$zz-panel",
+              "cornerRadius": 8,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "jucTz",
+                  "name": "刷新图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "refresh-cw",
+                  "library": "lucide",
+                  "fill": "$zz-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "S4hOKT",
+          "name": "动作区",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": [
+            4,
+            16,
+            0,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "B9r0q",
+              "name": "新建书籍按钮",
+              "width": "fill_container",
+              "fill": "$zz-accent",
+              "cornerRadius": 10,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "A6YkR",
+                  "name": "按钮文字",
+                  "fill": "#FFFFFF",
+                  "content": "＋ 新建书籍",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Vcjsn",
+              "name": "全部摘抄按钮",
+              "width": "fill_container",
+              "fill": "$zz-panel",
+              "cornerRadius": 10,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "J4YpFV",
+                  "name": "按钮文字",
+                  "fill": "$zz-text",
+                  "content": "全部摘抄",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "WiHtj",
+          "name": "统计",
+          "width": "fill_container",
+          "gap": 8,
+          "padding": [
+            12,
+            16,
+            0,
+            16
+          ],
+          "children": [
+            {
+              "id": "M06dWf",
+              "type": "ref",
+              "ref": "p34s2",
+              "name": "藏书",
+              "width": "fill_container",
+              "descendants": {
+                "sUfO5": {
+                  "content": "藏书"
+                },
+                "w4ems": {
+                  "content": "14"
+                }
+              }
+            },
+            {
+              "id": "d6tii",
+              "type": "ref",
+              "ref": "p34s2",
+              "name": "在读",
+              "width": "fill_container",
+              "descendants": {
+                "sUfO5": {
+                  "content": "在读"
+                },
+                "w4ems": {
+                  "content": "5"
+                }
+              }
+            },
+            {
+              "id": "z2H7f8",
+              "type": "ref",
+              "ref": "p34s2",
+              "name": "摘抄",
+              "width": "fill_container",
+              "descendants": {
+                "sUfO5": {
+                  "content": "摘抄"
+                },
+                "w4ems": {
+                  "content": "27"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "V0zpn9",
+          "name": "搜索框",
+          "width": "fill_container",
+          "gap": 8,
+          "padding": [
+            12,
+            16,
+            0,
+            16
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "kwJup",
+              "name": "搜索输入框",
+              "width": "fill_container",
+              "fill": "$zz-panel",
+              "cornerRadius": 10,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "gap": 8,
+              "padding": [
+                9,
+                12
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "l4qf0Z",
+                  "name": "搜索图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "search",
+                  "library": "Material Symbols Rounded",
+                  "fill": "$zz-muted"
+                },
+                {
+                  "type": "text",
+                  "id": "r2TRRl",
+                  "name": "搜索占位",
+                  "fill": "$zz-muted",
+                  "content": "搜索书名 / 作者 / 分类",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "tnmWZ",
+          "name": "书卡列表",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            12,
+            16,
+            20,
+            16
+          ],
+          "children": [
+            {
+              "id": "ZLkNX",
+              "type": "ref",
+              "ref": "W1gL0",
+              "name": "《认知觉醒》",
+              "width": "fill_container",
+              "descendants": {
+                "cJrFE": {
+                  "content": "《认知觉醒》"
+                },
+                "xpgYj": {
+                  "content": "周岭"
+                },
+                "Zese8": {
+                  "content": "★ 4.8"
+                },
+                "lxB8c": {
+                  "content": "在读"
+                },
+                "O6J8O": {
+                  "content": "3 摘抄"
+                }
+              }
+            },
+            {
+              "id": "a0z1TI",
+              "type": "ref",
+              "ref": "W1gL0",
+              "name": "《分心的孩子这样教》",
+              "width": "fill_container",
+              "descendants": {
+                "cJrFE": {
+                  "content": "《分心的孩子这样教》"
+                },
+                "xpgYj": {
+                  "content": "爱德华·哈洛韦尔"
+                },
+                "Zese8": {
+                  "content": "★ 4.2"
+                },
+                "lxB8c": {
+                  "content": "读完"
+                },
+                "O6J8O": {
+                  "content": "12 摘抄"
+                }
+              }
+            },
+            {
+              "id": "sNvFd",
+              "type": "ref",
+              "ref": "W1gL0",
+              "name": "《菜根谭》",
+              "width": "fill_container",
+              "descendants": {
+                "cJrFE": {
+                  "content": "《菜根谭》"
+                },
+                "xpgYj": {
+                  "content": "洪自诚"
+                },
+                "Zese8": {
+                  "content": "★ 4.5"
+                },
+                "lxB8c": {
+                  "content": "读完"
+                },
+                "O6J8O": {
+                  "content": "8 摘抄"
+                }
+              }
+            },
+            {
+              "id": "nDhmZ",
+              "type": "ref",
+              "ref": "W1gL0",
+              "name": "《金字塔原理》",
+              "width": "fill_container",
+              "descendants": {
+                "cJrFE": {
+                  "content": "《金字塔原理》"
+                },
+                "xpgYj": {
+                  "content": "芭芭拉·明托"
+                },
+                "Zese8": {
+                  "content": "★ 3.8"
+                },
+                "lxB8c": {
+                  "content": "想读"
+                },
+                "O6J8O": {
+                  "content": "0 摘抄"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "p34s2",
+      "x": 0,
+      "y": -140,
+      "name": "Metric 组件",
+      "reusable": true,
+      "width": 120,
+      "height": 56,
+      "fill": "$zz-panel",
+      "cornerRadius": 12,
+      "stroke": "$zz-line",
+      "strokeWidth": 1,
+      "layout": "vertical",
+      "gap": 3,
+      "padding": [
+        12,
+        10
+      ],
+      "children": [
+        {
+          "type": "text",
+          "id": "sUfO5",
+          "name": "标签",
+          "fill": "$zz-muted",
+          "content": "藏书",
+          "fontFamily": "$zz-sans",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "w4ems",
+          "name": "数值",
+          "fill": "$zz-accent",
+          "content": "14",
+          "fontFamily": "$zz-sans",
+          "fontSize": 20,
+          "fontWeight": "700"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "W1gL0",
+      "x": 140,
+      "y": -140,
+      "name": "书卡 组件",
+      "reusable": true,
+      "width": 388,
+      "height": 66,
+      "fill": "$zz-panel",
+      "cornerRadius": 14,
+      "stroke": "$zz-line",
+      "strokeWidth": 1,
+      "gap": 12,
+      "padding": [
+        10,
+        12
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "frame",
+          "id": "WHRIL",
+          "name": "封面缩略图",
+          "width": 44,
+          "height": 44,
+          "fill": "$zz-accent-soft",
+          "cornerRadius": 10,
+          "layout": "vertical",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "icon",
+              "id": "KOjLQ",
+              "name": "书图标",
+              "width": 20,
+              "height": 20,
+              "icon": "book",
+              "library": "lucide",
+              "fill": "$zz-accent"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "it59L",
+          "name": "中间",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 3,
+          "children": [
+            {
+              "type": "text",
+              "id": "cJrFE",
+              "name": "书名",
+              "fill": "$zz-text",
+              "content": "认知觉醒",
+              "fontFamily": "$zz-serif",
+              "fontSize": 14,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "xpgYj",
+              "name": "作者",
+              "fill": "$zz-muted",
+              "content": "周岭",
+              "fontFamily": "$zz-sans",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "BIChR",
+          "name": "右侧",
+          "layout": "vertical",
+          "gap": 4,
+          "alignItems": "end",
+          "children": [
+            {
+              "type": "text",
+              "id": "Zese8",
+              "name": "评分",
+              "fill": "$zz-score",
+              "content": "★ 4.8",
+              "fontFamily": "$zz-sans",
+              "fontSize": 12,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "m1b664",
+              "name": "状态",
+              "fill": "$zz-accent-soft",
+              "cornerRadius": 999,
+              "padding": [
+                3,
+                8
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "lxB8c",
+                  "name": "状态文字",
+                  "fill": "$zz-accent",
+                  "content": "在读",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 10.5,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "O6J8O",
+              "name": "摘抄数",
+              "fill": "$zz-muted",
+              "content": "3 摘抄",
+              "fontFamily": "$zz-sans",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "fYOIk",
+      "x": 540,
+      "y": -140,
+      "name": "摘抄卡 组件",
+      "reusable": true,
+      "width": 388,
+      "fill": "$zz-panel",
+      "cornerRadius": 14,
+      "stroke": "$zz-line",
+      "strokeWidth": 1,
+      "layout": "vertical",
+      "gap": 8,
+      "padding": [
+        12,
+        14,
+        10,
+        16
+      ],
+      "children": [
+        {
+          "type": "rectangle",
+          "cornerRadius": 2,
+          "id": "gssCz",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 14,
+          "name": "mood色条",
+          "fill": "$zz-mood-calm",
+          "width": 4,
+          "height": 36
+        },
+        {
+          "type": "frame",
+          "id": "oodAZ",
+          "name": "头部",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "C2wOH",
+              "name": "标签",
+              "fill": "$zz-muted",
+              "content": "# ADHD",
+              "fontFamily": "$zz-sans",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "DKaQm",
+              "name": "头部右侧",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "QqBo4",
+                  "name": "心情徽标",
+                  "fill": "$zz-accent-soft",
+                  "cornerRadius": 999,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "mhwrE",
+                      "name": "心情文字",
+                      "fill": "$zz-accent",
+                      "content": "冷静",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 10.5,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Wue3x",
+                  "name": "展开按钮",
+                  "width": 26,
+                  "height": 26,
+                  "fill": "$zz-soft",
+                  "cornerRadius": 8,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "WJrGH",
+                      "name": "展开图标",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "pencil",
+                      "library": "lucide",
+                      "fill": "$zz-muted"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "Uul3p",
+          "name": "引用",
+          "fill": "$zz-text",
+          "textGrowth": "fixed-width",
+          "width": "fill_container",
+          "content": "优势取向可以带来希望、热情和正向能量，而缺陷取向则会消灭希望、浇熄热情。",
+          "lineHeight": 1.7,
+          "fontFamily": "$zz-serif",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "O2OJwl",
+          "name": "底部",
+          "width": "fill_container",
+          "gap": 10,
+          "justifyContent": "space_between",
+          "alignItems": "end",
+          "children": [
+            {
+              "type": "text",
+              "id": "FmUDV",
+              "name": "章节页码",
+              "fill": "$zz-muted",
+              "content": "第4章，第23页",
+              "fontFamily": "$zz-sans",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "AV6PO",
+          "name": "感悟分隔线",
+          "fill": "#D65A4A33",
+          "width": "fill_container",
+          "height": 1
+        },
+        {
+          "type": "text",
+          "id": "m9DUb",
+          "name": "感悟",
+          "fill": "$zz-insight",
+          "textGrowth": "fixed-width",
+          "width": "fill_container",
+          "content": "✦ 行动是消除焦虑的良药，慢即是快。",
+          "lineHeight": 1.6,
+          "fontFamily": "$zz-sans",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "PoB77",
+      "x": 480,
+      "y": 0,
+      "name": "摘摘 - 书籍详情",
+      "clip": true,
+      "width": 420,
+      "height": 922,
+      "fill": "$zz-bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "KI2QE",
+          "name": "Header",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": [
+            16,
+            16,
+            10,
+            16
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "zjmEW",
+              "name": "返回按钮",
+              "width": 28,
+              "height": 28,
+              "fill": "$zz-panel",
+              "cornerRadius": 8,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "E6XOu",
+                  "name": "返回图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "arrow-left",
+                  "library": "lucide",
+                  "fill": "$zz-muted"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "JsUIM",
+              "name": "标题区",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "bU3fQ",
+                  "name": "书名",
+                  "fill": "$zz-text",
+                  "content": "认知觉醒",
+                  "fontFamily": "$zz-serif",
+                  "fontSize": 17,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "cATnf",
+                  "name": "状态",
+                  "fill": "$zz-accent-soft",
+                  "cornerRadius": 999,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G6P8vd",
+                      "name": "状态文字",
+                      "fill": "$zz-accent",
+                      "content": "在读",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 10.5,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kK6Zn",
+              "name": "刷新按钮",
+              "width": 28,
+              "height": 28,
+              "fill": "$zz-panel",
+              "cornerRadius": 8,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "JdjjQ",
+                  "name": "刷新图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "refresh-cw",
+                  "library": "lucide",
+                  "fill": "$zz-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Xjpru",
+          "name": "封面",
+          "width": "fill_container",
+          "height": 140,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 160,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#C9A06B",
+                "position": 0
+              },
+              {
+                "color": "#8F6234",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "gap": 6,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "q5Lh5r",
+              "name": "封面书名",
+              "fill": "#FFFFFF",
+              "content": "认知觉醒",
+              "fontFamily": "$zz-serif",
+              "fontSize": 22,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "Pxor2",
+              "name": "封面副标题",
+              "fill": "#F5EBDD",
+              "content": "开启自我改变的原动力",
+              "fontFamily": "$zz-sans",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "U6mJlo",
+          "name": "书籍信息卡",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 14,
+          "children": [
+            {
+              "type": "frame",
+              "id": "k5bkI",
+              "name": "信息卡标题",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "j0syQ",
+                  "name": "信息图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "info",
+                  "library": "lucide",
+                  "fill": "$zz-accent"
+                },
+                {
+                  "type": "text",
+                  "id": "uRUyx",
+                  "name": "标题文字",
+                  "fill": "$zz-text",
+                  "content": "书籍信息",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 14,
+                  "fontWeight": "650"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GUIGl",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "oifk6",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "作者",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "jtU6g",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "周岭",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "NoS9x",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Wwy0b",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "分类",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "qWAlt",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "自我管理",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Bh1LO",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "GoGxT",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "来源",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Y6HKhg",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "Kindle",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wOc9A",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "s1Wm2S",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "开始阅读",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "iIPs5",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "2026/05/22",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "WXN95",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Wd87b",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "评分",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "vuXdz",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "4.8 / 5",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "hq4U3",
+              "name": "简介",
+              "fill": "$zz-muted",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "开启自我改变的原动力——一本关于认知觉醒的方法论书籍。",
+              "lineHeight": 1.6,
+              "fontFamily": "$zz-sans",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "nLRoo",
+          "name": "动作区",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": [
+            4,
+            16,
+            0,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "z9v41p",
+              "name": "新建摘抄按钮",
+              "width": "fill_container",
+              "fill": "$zz-accent",
+              "cornerRadius": 10,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "QlMOR",
+                  "name": "按钮文字",
+                  "fill": "#FFFFFF",
+                  "content": "＋ 新建摘抄",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "B7kj4t",
+              "name": "编辑书籍按钮",
+              "width": "fill_container",
+              "fill": "$zz-panel",
+              "cornerRadius": 10,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "mXSfO",
+                  "name": "按钮文字",
+                  "fill": "$zz-text",
+                  "content": "编辑书籍",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "jl3OY",
+              "name": "打开笔记按钮",
+              "width": "fill_container",
+              "fill": "$zz-panel",
+              "cornerRadius": 10,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "WH5bR",
+                  "name": "按钮文字",
+                  "fill": "$zz-text",
+                  "content": "打开笔记",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "a2hymP",
+          "name": "摘抄区",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            6,
+            16,
+            20,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "nfPCc",
+              "name": "摘抄区标题",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "JL1bA",
+                  "name": "引用图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "quote",
+                  "library": "lucide",
+                  "fill": "$zz-accent"
+                },
+                {
+                  "type": "text",
+                  "id": "VOg2q",
+                  "name": "标题文字",
+                  "fill": "$zz-text",
+                  "content": "摘抄（3）",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 14,
+                  "fontWeight": "650"
+                }
+              ]
+            },
+            {
+              "id": "zVTvg",
+              "type": "ref",
+              "ref": "fYOIk",
+              "name": "# 认知",
+              "width": "fill_container",
+              "descendants": {
+                "gssCz": {
+                  "fill": "$zz-mood-grow"
+                },
+                "C2wOH": {
+                  "content": "# 认知"
+                },
+                "mhwrE": {
+                  "content": "成长"
+                },
+                "Uul3p": {
+                  "content": "真正的觉醒是一种发自内心的渴望。"
+                },
+                "FmUDV": {
+                  "content": "第1章，第12页"
+                },
+                "AV6PO": {
+                  "enabled": true
+                },
+                "m9DUb": {
+                  "content": "✦ 行动是消除焦虑的良药，慢即是快。",
+                  "enabled": true
+                }
+              }
+            },
+            {
+              "id": "xWMGK",
+              "type": "ref",
+              "ref": "fYOIk",
+              "name": "# 方法论",
+              "width": "fill_container",
+              "descendants": {
+                "gssCz": {
+                  "fill": "$zz-mood-calm"
+                },
+                "C2wOH": {
+                  "content": "# 方法论"
+                },
+                "mhwrE": {
+                  "content": "冷静"
+                },
+                "Uul3p": {
+                  "content": "耐心不是毅力带来的结果，而是具有长远目光的结果。"
+                },
+                "FmUDV": {
+                  "content": "第2章，第45页"
+                },
+                "AV6PO": {
+                  "enabled": false
+                },
+                "m9DUb": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "id": "u68TI",
+              "type": "ref",
+              "ref": "fYOIk",
+              "name": "# 思考",
+              "width": "fill_container",
+              "descendants": {
+                "gssCz": {
+                  "fill": "$zz-mood-alert"
+                },
+                "C2wOH": {
+                  "content": "# 思考"
+                },
+                "mhwrE": {
+                  "content": "警醒"
+                },
+                "Uul3p": {
+                  "content": "焦虑的根源在于想同时做很多事，又想立即看到效果。"
+                },
+                "FmUDV": {
+                  "content": "第3章，第67页"
+                },
+                "AV6PO": {
+                  "enabled": true
+                },
+                "m9DUb": {
+                  "content": "✦ 慢即是快。",
+                  "enabled": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "TW7Ya",
+      "x": 960,
+      "y": 0,
+      "name": "摘摘 - 摘抄详情",
+      "clip": true,
+      "width": 420,
+      "height": 792,
+      "fill": "$zz-bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Fsxue",
+          "name": "Header",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": [
+            16,
+            16,
+            10,
+            16
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "qqxEO",
+              "name": "返回按钮",
+              "width": 28,
+              "height": 28,
+              "fill": "$zz-panel",
+              "cornerRadius": 8,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "emJXd",
+                  "name": "返回图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "arrow-left",
+                  "library": "lucide",
+                  "fill": "$zz-muted"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vya7P",
+              "name": "标题区",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n2VqI",
+                  "name": "书名",
+                  "fill": "$zz-text",
+                  "content": "认知觉醒",
+                  "fontFamily": "$zz-serif",
+                  "fontSize": 17,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "ApYot",
+                  "name": "心情徽标",
+                  "fill": "$zz-accent-soft",
+                  "cornerRadius": 999,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vx9c2",
+                      "name": "心情文字",
+                      "fill": "$zz-accent",
+                      "content": "成长",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 10.5,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Vkc4Y",
+              "name": "刷新按钮",
+              "width": 28,
+              "height": 28,
+              "fill": "$zz-panel",
+              "cornerRadius": 8,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "AeOSF",
+                  "name": "刷新图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "refresh-cw",
+                  "library": "lucide",
+                  "fill": "$zz-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "DoCJF",
+          "name": "摘抄信息卡",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 10,
+          "padding": 14,
+          "children": [
+            {
+              "type": "frame",
+              "id": "sbbCu",
+              "name": "来源书链接",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "a43RB",
+                  "name": "书图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "book-open",
+                  "library": "lucide",
+                  "fill": "$zz-accent"
+                },
+                {
+                  "type": "text",
+                  "id": "GzCaZ",
+                  "name": "来源书名",
+                  "fill": "$zz-accent",
+                  "content": "认知觉醒",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "650"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "BBZSS",
+              "name": "引用原文",
+              "fill": "$zz-text",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "真正的觉醒是一种发自内心的渴望，立足长远，保持耐心，运用认知的力量与时间做朋友。",
+              "lineHeight": 1.8,
+              "fontFamily": "$zz-serif",
+              "fontSize": 15,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "mkPPu",
+              "name": "感悟",
+              "fill": "$zz-insight",
+              "content": "✦ 行动是消除焦虑的良药，慢即是快。",
+              "fontFamily": "$zz-sans",
+              "fontSize": 12.5,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "lzsh4",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "l4B6JK",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "章节",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "vKjjr",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "第1章",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "umKIl",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "uxJk6",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "页码",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "b0Dz1Y",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "第12页",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Hu3vD",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "bCWSO",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "标签",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "pxmfk",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "# 认知  # 觉醒",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "poKU4",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "l0n7q",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "心情",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "d8OtM",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "成长",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ataBS",
+              "name": "信息行",
+              "width": "fill_container",
+              "gap": 12,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "oVZQv",
+                  "name": "行标签",
+                  "fill": "$zz-muted",
+                  "content": "创建",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "r0yCQl",
+                  "name": "行值",
+                  "fill": "$zz-text",
+                  "content": "2026/08/16",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "awQtP",
+          "name": "动作区",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": [
+            4,
+            16,
+            0,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "rKwdm",
+              "name": "打开笔记按钮",
+              "width": "fill_container",
+              "fill": "$zz-panel",
+              "cornerRadius": 10,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "t096D",
+                  "name": "按钮文字",
+                  "fill": "$zz-text",
+                  "content": "打开笔记",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "AT2mj",
+              "name": "新建摘抄按钮",
+              "width": "fill_container",
+              "fill": "$zz-accent",
+              "cornerRadius": 10,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tTiTo",
+                  "name": "按钮文字",
+                  "fill": "#FFFFFF",
+                  "content": "新建摘抄",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "MyyTd",
+          "name": "思考卡片卡-展示态",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 14,
+          "children": [
+            {
+              "type": "frame",
+              "id": "VKxvA",
+              "name": "思考卡标题",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oqxmZ",
+                  "name": "标题组",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "tm3Cc",
+                      "name": "大脑图标",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "brain",
+                      "library": "lucide",
+                      "fill": "$zz-accent"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ePfxQ",
+                      "name": "标题文字",
+                      "fill": "$zz-text",
+                      "content": "思考卡片",
+                      "fontFamily": "$zz-serif",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lajxO",
+                  "name": "编辑按钮",
+                  "fill": "$zz-soft",
+                  "cornerRadius": 8,
+                  "gap": 4,
+                  "padding": [
+                    4,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "PDBSQ",
+                      "name": "编辑图标",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "pencil",
+                      "library": "lucide",
+                      "fill": "$zz-accent"
+                    },
+                    {
+                      "type": "text",
+                      "id": "W5Wpbm",
+                      "name": "编辑文字",
+                      "fill": "$zz-accent",
+                      "content": "编辑",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lSVln",
+              "name": "最终解释卡",
+              "width": "fill_container",
+              "fill": "$zz-accent-soft",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                12,
+                14
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "M56ry",
+                  "name": "最终解释标签",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "WXCaM",
+                      "name": "完成图标",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$zz-accent"
+                    },
+                    {
+                      "type": "text",
+                      "id": "z1Z8Sx",
+                      "name": "标签文字",
+                      "fill": "$zz-accent",
+                      "content": "最终解释",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 11,
+                      "fontWeight": "700",
+                      "letterSpacing": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "wwugV",
+                  "name": "最终解释内容",
+                  "fill": "$zz-text",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "觉醒是一种可以刻意练习获得的觉察能力。",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$zz-serif",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "L4vBG5",
+              "name": "主题行",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "KJ9Ns",
+                  "name": "主题图标",
+                  "width": 14,
+                  "height": 14,
+                  "icon": "lightbulb",
+                  "library": "lucide",
+                  "fill": "$zz-muted"
+                },
+                {
+                  "type": "text",
+                  "id": "k5XUq",
+                  "name": "主题内容",
+                  "fill": "$zz-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "主题：真正的觉醒是发自内心的渴望",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "fontStyle": "italic"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "VsuZQ",
+              "name": "路径标题",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "geqXi",
+                  "name": "路径文字",
+                  "fill": "$zz-muted",
+                  "content": "思考路径",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 11,
+                  "fontWeight": "700",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "FlYOp",
+                  "name": "路径分隔线",
+                  "fill": "$zz-line",
+                  "width": "fill_container",
+                  "height": 1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oQIff",
+              "name": "节点-初理解",
+              "width": "fill_container",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "prexR",
+                  "name": "圆点",
+                  "fill": "$zz-accent",
+                  "width": 8,
+                  "height": 8
+                },
+                {
+                  "type": "frame",
+                  "id": "uREBl",
+                  "name": "节点内容",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Rwz0r",
+                      "name": "节点标题",
+                      "fill": "$zz-accent",
+                      "content": "初理解",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lIjO0",
+                      "name": "节点内容",
+                      "fill": "$zz-text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "我以为觉醒是顿悟，其实需要练习。",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 12.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fS0nQ",
+              "name": "节点-讲给孩子",
+              "width": "fill_container",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "iaKnu",
+                  "name": "圆点",
+                  "fill": "$zz-accent",
+                  "width": 8,
+                  "height": 8
+                },
+                {
+                  "type": "frame",
+                  "id": "GJl22",
+                  "name": "节点内容",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GMYWD",
+                      "name": "节点标题",
+                      "fill": "$zz-accent",
+                      "content": "讲给孩子",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fzJFr",
+                      "name": "节点内容",
+                      "fill": "$zz-text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "像学骑车，总要扶着，后来就会了。",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 12.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "j60cR3",
+              "name": "节点-知识缺口",
+              "width": "fill_container",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "Z6Q5yl",
+                  "name": "圆点",
+                  "fill": "$zz-accent",
+                  "width": 8,
+                  "height": 8
+                },
+                {
+                  "type": "frame",
+                  "id": "Y1RE1",
+                  "name": "节点内容",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QuMS7",
+                      "name": "节点标题",
+                      "fill": "$zz-accent",
+                      "content": "知识缺口",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "G9PHBV",
+                      "name": "节点内容",
+                      "fill": "$zz-text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "不知道「元认知」和「自控力」的区别。",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 12.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tbY0N",
+              "name": "节点-类比",
+              "width": "fill_container",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "k4KsEq",
+                  "name": "圆点",
+                  "fill": "$zz-accent",
+                  "width": 8,
+                  "height": 8
+                },
+                {
+                  "type": "frame",
+                  "id": "f4C9d4",
+                  "name": "节点内容",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QNCTY",
+                      "name": "节点标题",
+                      "fill": "$zz-accent",
+                      "content": "类比",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "K6WPN",
+                      "name": "节点内容",
+                      "fill": "$zz-text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "像每天早上拉开窗帘，让光照进来。",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 12.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "mXncH",
+      "x": 1440,
+      "y": 0,
+      "name": "新建摘抄 Modal",
+      "clip": true,
+      "width": 420,
+      "height": 962,
+      "fill": "$zz-panel",
+      "cornerRadius": 16,
+      "stroke": "$zz-line",
+      "strokeWidth": 1,
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "w2eu6x",
+          "name": "标题栏",
+          "width": "fill_container",
+          "padding": [
+            16,
+            16,
+            12,
+            16
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "rgo20",
+              "name": "标题",
+              "fill": "$zz-text",
+              "content": "新建摘抄",
+              "fontFamily": "$zz-serif",
+              "fontSize": 17,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "sN3jY",
+              "name": "关闭按钮",
+              "width": 28,
+              "height": 28,
+              "fill": "$zz-soft",
+              "cornerRadius": 8,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "Lts26",
+                  "name": "关闭图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "x",
+                  "library": "lucide",
+                  "fill": "$zz-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Yx8Xr",
+          "name": "书籍字段",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4,
+          "padding": [
+            0,
+            16
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "Tjjij",
+              "name": "字段标签",
+              "fill": "$zz-muted",
+              "content": "书籍",
+              "fontFamily": "$zz-sans",
+              "fontSize": 11,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "I8rtx1",
+              "name": "下拉框",
+              "width": "fill_container",
+              "fill": "$zz-bg",
+              "cornerRadius": 8,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "padding": [
+                9,
+                12
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "AZS6d",
+                  "name": "选中值",
+                  "fill": "$zz-text",
+                  "content": "认知觉醒",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "icon",
+                  "id": "pISpE",
+                  "name": "下拉图标",
+                  "width": 15,
+                  "height": 15,
+                  "icon": "chevron-down",
+                  "library": "lucide",
+                  "fill": "$zz-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "D7oM0",
+          "name": "摘抄内容字段",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4,
+          "padding": [
+            10,
+            16,
+            0,
+            16
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "HSqHb",
+              "name": "字段标签",
+              "fill": "$zz-muted",
+              "content": "摘抄内容",
+              "fontFamily": "$zz-sans",
+              "fontSize": 11,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "hu2kq",
+              "name": "摘抄输入框",
+              "width": "fill_container",
+              "height": 60,
+              "fill": "$zz-bg",
+              "cornerRadius": 8,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "padding": [
+                9,
+                12
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "G4tlr",
+                  "name": "占位",
+                  "fill": "$zz-muted",
+                  "content": "把书中最打动你的那句话摘抄到这里…",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "TOxxq",
+          "name": "思考卡片区",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            12,
+            16,
+            0,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "M3ochw",
+              "name": "思考卡标题",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "e0lHru",
+                  "name": "大脑图标",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "brain",
+                  "library": "lucide",
+                  "fill": "$zz-accent"
+                },
+                {
+                  "type": "text",
+                  "id": "OU0YZ",
+                  "name": "标题文字",
+                  "fill": "$zz-text",
+                  "content": "思考卡片（可选）",
+                  "fontFamily": "$zz-serif",
+                  "fontSize": 14,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "WKKsH",
+                  "name": "提示文字",
+                  "fill": "$zz-muted",
+                  "content": "顺手写下理解",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "iQnF9",
+              "name": "阶段-理解",
+              "fill": "$zz-accent",
+              "content": "理解",
+              "fontFamily": "$zz-sans",
+              "fontSize": 11,
+              "fontWeight": "700",
+              "letterSpacing": 1
+            },
+            {
+              "id": "LW6Op",
+              "type": "ref",
+              "ref": "pTj3B",
+              "name": "01 主题 · Topic",
+              "width": "fill_container",
+              "descendants": {
+                "mV25Q": {
+                  "fill": "$zz-soft"
+                },
+                "EUpdN": {
+                  "content": "01",
+                  "fill": "$zz-muted"
+                },
+                "C05e8": {
+                  "icon": "lightbulb",
+                  "fill": "$zz-muted"
+                },
+                "qkTa0": {
+                  "content": "主题 · Topic",
+                  "fill": "$zz-muted"
+                },
+                "ZZJhJ": {
+                  "content": "这段话在讲什么主题？",
+                  "fill": "$zz-muted",
+                  "fontStyle": "italic",
+                  "fontFamily": "$zz-sans"
+                },
+                "EZgho": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "id": "iIdpP",
+              "type": "ref",
+              "ref": "pTj3B",
+              "name": "02 初理解 · Initial",
+              "width": "fill_container",
+              "descendants": {
+                "mV25Q": {
+                  "fill": "$zz-soft"
+                },
+                "EUpdN": {
+                  "content": "02",
+                  "fill": "$zz-muted"
+                },
+                "C05e8": {
+                  "icon": "eye",
+                  "fill": "$zz-muted"
+                },
+                "qkTa0": {
+                  "content": "初理解 · Initial",
+                  "fill": "$zz-muted"
+                },
+                "ZZJhJ": {
+                  "content": "我最初是怎么理解的？",
+                  "fill": "$zz-muted",
+                  "fontStyle": "italic",
+                  "fontFamily": "$zz-sans"
+                },
+                "EZgho": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "text",
+              "id": "N4f3l",
+              "name": "阶段-输出",
+              "fill": "$zz-accent",
+              "content": "输出",
+              "fontFamily": "$zz-sans",
+              "fontSize": 11,
+              "fontWeight": "700",
+              "letterSpacing": 1
+            },
+            {
+              "id": "mH36J",
+              "type": "ref",
+              "ref": "pTj3B",
+              "name": "03 讲给孩子 · Explain",
+              "width": "fill_container",
+              "descendants": {
+                "mV25Q": {
+                  "fill": "$zz-soft"
+                },
+                "EUpdN": {
+                  "content": "03",
+                  "fill": "$zz-muted"
+                },
+                "C05e8": {
+                  "icon": "sparkles",
+                  "fill": "$zz-muted"
+                },
+                "qkTa0": {
+                  "content": "讲给孩子 · Explain",
+                  "fill": "$zz-muted"
+                },
+                "ZZJhJ": {
+                  "content": "怎么给一个 10 岁的孩子讲明白？",
+                  "fill": "$zz-muted",
+                  "fontStyle": "italic",
+                  "fontFamily": "$zz-sans"
+                },
+                "EZgho": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "id": "h9Noet",
+              "type": "ref",
+              "ref": "pTj3B",
+              "name": "04 知识缺口 · Gap",
+              "width": "fill_container",
+              "descendants": {
+                "mV25Q": {
+                  "fill": "$zz-soft"
+                },
+                "EUpdN": {
+                  "content": "04",
+                  "fill": "$zz-muted"
+                },
+                "C05e8": {
+                  "icon": "help-circle",
+                  "fill": "$zz-muted"
+                },
+                "qkTa0": {
+                  "content": "知识缺口 · Gap",
+                  "fill": "$zz-muted"
+                },
+                "ZZJhJ": {
+                  "content": "我还有哪些不懂的地方？",
+                  "fill": "$zz-muted",
+                  "fontStyle": "italic",
+                  "fontFamily": "$zz-sans"
+                },
+                "EZgho": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "text",
+              "id": "H9gT9l",
+              "name": "阶段-沉淀",
+              "fill": "$zz-accent",
+              "content": "沉淀",
+              "fontFamily": "$zz-sans",
+              "fontSize": 11,
+              "fontWeight": "700",
+              "letterSpacing": 1
+            },
+            {
+              "id": "BnETf",
+              "type": "ref",
+              "ref": "pTj3B",
+              "name": "05 类比 · Analogy",
+              "width": "fill_container",
+              "descendants": {
+                "mV25Q": {
+                  "fill": "$zz-soft"
+                },
+                "EUpdN": {
+                  "content": "05",
+                  "fill": "$zz-muted"
+                },
+                "C05e8": {
+                  "icon": "link",
+                  "fill": "$zz-muted"
+                },
+                "qkTa0": {
+                  "content": "类比 · Analogy",
+                  "fill": "$zz-muted"
+                },
+                "ZZJhJ": {
+                  "content": "能类比成什么？",
+                  "fill": "$zz-muted",
+                  "fontStyle": "italic",
+                  "fontFamily": "$zz-sans"
+                },
+                "EZgho": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "id": "bZEQX",
+              "type": "ref",
+              "ref": "pTj3B",
+              "name": "06 最终解释 · Final",
+              "width": "fill_container",
+              "descendants": {
+                "mV25Q": {
+                  "fill": "$zz-soft"
+                },
+                "EUpdN": {
+                  "content": "06",
+                  "fill": "$zz-muted"
+                },
+                "C05e8": {
+                  "icon": "check-circle",
+                  "fill": "$zz-muted"
+                },
+                "qkTa0": {
+                  "content": "最终解释 · Final",
+                  "fill": "$zz-muted"
+                },
+                "ZZJhJ": {
+                  "content": "现在我能怎么完整地解释？",
+                  "fill": "$zz-muted",
+                  "fontStyle": "italic",
+                  "fontFamily": "$zz-sans"
+                },
+                "EZgho": {
+                  "enabled": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "L5L99Y",
+          "name": "章节页码行",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": [
+            10,
+            16,
+            0,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "gOdeJ",
+              "name": "章节字段",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "EFOV7",
+                  "name": "字段标签",
+                  "fill": "$zz-muted",
+                  "content": "章节",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 11,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "d8VBW",
+                  "name": "输入框",
+                  "width": "fill_container",
+                  "fill": "$zz-bg",
+                  "cornerRadius": 8,
+                  "stroke": "$zz-line",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "I5Y9dM",
+                      "name": "占位",
+                      "fill": "$zz-muted",
+                      "content": "如 4",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "SmUJW",
+              "name": "页码字段",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "u35Unu",
+                  "name": "字段标签",
+                  "fill": "$zz-muted",
+                  "content": "页码",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 11,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "EzM46",
+                  "name": "输入框",
+                  "width": "fill_container",
+                  "fill": "$zz-bg",
+                  "cornerRadius": 8,
+                  "stroke": "$zz-line",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "a0MVt",
+                      "name": "占位",
+                      "fill": "$zz-muted",
+                      "content": "如 23",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "M1lzj",
+          "name": "标签心情行",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": [
+            10,
+            16,
+            0,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "WI6Z3",
+              "name": "标签字段",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pLNGp",
+                  "name": "字段标签",
+                  "fill": "$zz-muted",
+                  "content": "标签",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 11,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "NXK81",
+                  "name": "输入框",
+                  "width": "fill_container",
+                  "fill": "$zz-bg",
+                  "cornerRadius": 8,
+                  "stroke": "$zz-line",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vrtCq",
+                      "name": "占位",
+                      "fill": "$zz-muted",
+                      "content": "如 ADHD, 育儿",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "w0AZ5K",
+              "name": "心情字段",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "YeluU",
+                  "name": "字段标签",
+                  "fill": "$zz-muted",
+                  "content": "心情",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 11,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "M3R9us",
+                  "name": "输入框",
+                  "width": "fill_container",
+                  "fill": "$zz-bg",
+                  "cornerRadius": 8,
+                  "stroke": "$zz-line",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "s7y1e",
+                      "name": "占位",
+                      "fill": "$zz-muted",
+                      "content": "冷静",
+                      "fontFamily": "$zz-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "bQb5D",
+          "name": "底部按钮",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "j6emc1",
+              "name": "取消按钮",
+              "width": "fill_container",
+              "fill": "$zz-panel",
+              "cornerRadius": 10,
+              "stroke": "$zz-line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "CgJIe",
+                  "name": "按钮文字",
+                  "fill": "$zz-text",
+                  "content": "取消",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RPUcO",
+              "name": "保存按钮",
+              "width": "fill_container",
+              "fill": "$zz-accent",
+              "cornerRadius": 10,
+              "layout": "vertical",
+              "padding": [
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "T8NZO",
+                  "name": "按钮文字",
+                  "fill": "#FFFFFF",
+                  "content": "保存摘抄",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "pTj3B",
+      "x": 940,
+      "y": -140,
+      "name": "思考步骤 组件",
+      "reusable": true,
+      "width": 360,
+      "fill": "$zz-panel",
+      "cornerRadius": 12,
+      "stroke": "$zz-line",
+      "strokeWidth": 1,
+      "gap": 10,
+      "padding": [
+        10,
+        12
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "id": "mV25Q",
+          "name": "编号圆圈",
+          "width": 22,
+          "height": 22,
+          "fill": "$zz-accent-soft",
+          "cornerRadius": 999,
+          "layout": "vertical",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "EUpdN",
+              "name": "编号",
+              "fill": "$zz-accent",
+              "content": "01",
+              "fontFamily": "$zz-sans",
+              "fontSize": 10,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sesKA",
+          "name": "内容区",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4,
+          "children": [
+            {
+              "type": "frame",
+              "id": "OHhMH",
+              "name": "标题行",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "C05e8",
+                  "name": "步骤图标",
+                  "width": 14,
+                  "height": 14,
+                  "icon": "lightbulb",
+                  "library": "lucide",
+                  "fill": "$zz-accent"
+                },
+                {
+                  "type": "text",
+                  "id": "qkTa0",
+                  "name": "步骤标题",
+                  "fill": "$zz-text",
+                  "content": "主题 · Topic",
+                  "fontFamily": "$zz-sans",
+                  "fontSize": 12.5,
+                  "fontWeight": "650"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "ZZJhJ",
+              "name": "步骤内容",
+              "fill": "$zz-text",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "真正的觉醒是发自内心的渴望",
+              "lineHeight": 1.6,
+              "fontFamily": "$zz-serif",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "id": "EZgho",
+          "name": "完成勾",
+          "width": 15,
+          "height": 15,
+          "icon": "check",
+          "library": "lucide",
+          "fill": "$zz-accent"
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "zz-bg": {
+      "type": "color",
+      "value": "#F7F3EB"
+    },
+    "zz-panel": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "zz-line": {
+      "type": "color",
+      "value": "#E7DDCC"
+    },
+    "zz-text": {
+      "type": "color",
+      "value": "#2A241E"
+    },
+    "zz-muted": {
+      "type": "color",
+      "value": "#8C8071"
+    },
+    "zz-soft": {
+      "type": "color",
+      "value": "#F1EADD"
+    },
+    "zz-accent": {
+      "type": "color",
+      "value": "#B5844F"
+    },
+    "zz-accent-soft": {
+      "type": "color",
+      "value": "#F3E7D3"
+    },
+    "zz-insight": {
+      "type": "color",
+      "value": "#D65A4A"
+    },
+    "zz-score": {
+      "type": "color",
+      "value": "#E8A33D"
+    },
+    "zz-mood-calm": {
+      "type": "color",
+      "value": "#7AA7FF"
+    },
+    "zz-mood-alert": {
+      "type": "color",
+      "value": "#FF7A7A"
+    },
+    "zz-mood-grow": {
+      "type": "color",
+      "value": "#7CD992"
+    },
+    "zz-mood-cogn": {
+      "type": "color",
+      "value": "#FFB86B"
+    },
+    "zz-mood-heal": {
+      "type": "color",
+      "value": "#94C3B1"
+    },
+    "zz-sans": {
+      "type": "string",
+      "value": "Inter"
+    },
+    "zz-serif": {
+      "type": "string",
+      "value": "Noto Serif SC"
+    }
+  },
+  "fileToken": "49509ac8-0536-42f3-a947-a3e51413a430"
+}

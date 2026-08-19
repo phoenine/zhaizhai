@@ -1,0 +1,162 @@
+import { App, TFile, normalizePath } from "obsidian";
+import type { Excerpt, ExcerptInput, ZhaiZhaiSettings } from "../types";
+import { timestampForFilename, todaySlash } from "../utils/date";
+import { replaceFrontmatter, serializeFrontmatter, toStringList } from "../utils/frontmatter";
+import {
+  EMPTY_THINKING_CARD,
+  THINKING_FIELDS,
+  parseThinkingCard,
+  replaceThinkingCard,
+  serializeThinkingCard,
+  type ThinkingCard
+} from "../utils/thinking-card";
+
+const EXCERPT_FIELD_ORDER = ["created", "book_key", "quote", "book", "insight", "chapter", "page", "tags", "mood"] as const;
+
+/** 摘抄卡片的读写：扫描 读书卡片/、新建卡片。 */
+export class ExcerptService {
+  constructor(
+    private app: App,
+    private getSettings: () => ZhaiZhaiSettings
+  ) {}
+
+  /** 全部摘抄卡片，按创建时间倒序（新在前）。 */
+  listExcerpts(): Excerpt[] {
+    const folderPath = normalizePath(this.getSettings().excerptsFolder);
+    const excerpts: Excerpt[] = [];
+    for (const file of this.app.vault.getFiles()) {
+      if (!file.path.startsWith(`${folderPath}/`) || file.extension !== "md") continue;
+      const excerpt = this.parseExcerpt(file);
+      if (excerpt) excerpts.push(excerpt);
+    }
+    return excerpts.sort((a, b) => {
+      const ka = a.created ?? "";
+      const kb = b.created ?? "";
+      if (ka !== kb) return ka < kb ? 1 : -1;
+      return a.path.localeCompare(b.path);
+    });
+  }
+
+  /** 某本书的全部摘抄，按创建时间倒序。 */
+  listExcerptsForBook(bookKey: string): Excerpt[] {
+    return this.listExcerpts().filter((excerpt) => excerpt.bookKey === bookKey);
+  }
+
+  /** 路径是否位于配置的摘抄目录。 */
+  isExcerptPath(path: string): boolean {
+    const folderPath = normalizePath(this.getSettings().excerptsFolder);
+    return path.startsWith(`${folderPath}/`) && path.endsWith(".md");
+  }
+
+  /** 解析单个摘抄文件；非摘抄目录返回 null。 */
+  getExcerptByFile(file: TFile): Excerpt | null {
+    if (!this.isExcerptPath(file.path)) return null;
+    return this.parseExcerpt(file);
+  }
+
+  /** 新建摘抄卡片，返回创建的 TFile。 */
+  async createExcerpt(input: ExcerptInput, thinking: ThinkingCard | null = null): Promise<TFile> {
+    const quote = input.quote.trim();
+    const bookKey = input.book.bookKey;
+    const fields: Record<string, unknown> = {
+      created: todaySlash(),
+      book_key: bookKey,
+      quote,
+      book: this.bookLink(input.book),
+      insight: input.insight.trim(),
+      chapter: toNumberOrUndefined(input.chapter),
+      page: toNumberOrUndefined(input.page),
+      tags: input.tags,
+      mood: input.mood.trim()
+    };
+    const frontmatter = serializeFrontmatter(orderedFields(fields));
+    const card = thinking ?? EMPTY_THINKING_CARD;
+    const hasThinking = THINKING_FIELDS.some((field) => card[field.key].trim() !== "");
+    const shouldWriteCallouts = this.getSettings().includeThinkingCallouts || hasThinking;
+    const body = shouldWriteCallouts
+      ? `\n\n${serializeThinkingCard(card)}\n`
+      : "\n";
+    const folderPath = normalizePath(this.getSettings().excerptsFolder);
+    const targetPath = this.uniquePath(folderPath);
+    return this.app.vault.create(targetPath, `${frontmatter}${body}`);
+  }
+
+  /** 读取摘抄笔记正文中的思考卡片（未填写任何区块返回空卡）。 */
+  async readThinkingCard(file: TFile): Promise<ThinkingCard> {
+    const content = await this.app.vault.read(file);
+    return parseThinkingCard(content) ?? { ...EMPTY_THINKING_CARD };
+  }
+
+  /** 把思考卡片写回摘抄笔记正文（保留 frontmatter）。 */
+  async writeThinkingCard(file: TFile, card: ThinkingCard): Promise<void> {
+    const content = await this.app.vault.read(file);
+    await this.app.vault.process(file, () => replaceThinkingCard(content, card));
+  }
+
+  /** 更新摘抄的 quote / insight（写回 frontmatter，保留其他字段与正文）。 */
+  async updateExcerptFields(file: TFile, updates: { quote: string; insight: string }): Promise<void> {
+    const cache = this.app.metadataCache.getFileCache(file);
+    const fm = cache?.frontmatter ?? {};
+    const fields: Record<string, unknown> = {
+      ...fm,
+      quote: updates.quote.trim(),
+      insight: updates.insight.trim()
+    };
+    const frontmatter = serializeFrontmatter(orderedFields(fields));
+    const content = await this.app.vault.read(file);
+    await this.app.vault.process(file, () => replaceFrontmatter(content, frontmatter));
+  }
+
+  /** 生成唯一的摘抄文件名：文章摘要_YYYY-MM-DD-HH-mm-ss.md。 */
+  private uniquePath(folderPath: string): string {
+    const base = `文章摘要_${timestampForFilename()}`;
+    let candidate = `${folderPath}/${base}.md`;
+    let suffix = 1;
+    while (this.app.vault.getAbstractFileByPath(candidate) instanceof TFile) {
+      candidate = `${folderPath}/${base}-${suffix}.md`;
+      suffix += 1;
+    }
+    return candidate;
+  }
+
+  /** 摘抄卡片的书签 wikilink，如 [[《书名》]]。 */
+  bookLink(book: { file: TFile }): string {
+    return `[[${book.file.basename}]]`;
+  }
+
+  private parseExcerpt(file: TFile): Excerpt | null {
+    const cache = this.app.metadataCache.getFileCache(file);
+    const fm = cache?.frontmatter ?? {};
+    const quote = fm.quote !== undefined && fm.quote !== null ? String(fm.quote) : undefined;
+    return {
+      file,
+      path: file.path,
+      created: fm.created !== undefined && fm.created !== null ? String(fm.created) : undefined,
+      bookKey: fm.book_key !== undefined && fm.book_key !== null ? String(fm.book_key) : undefined,
+      quote,
+      book: fm.book !== undefined && fm.book !== null ? String(fm.book) : undefined,
+      insight: fm.insight !== undefined && fm.insight !== null ? String(fm.insight) : undefined,
+      chapter: toNumberOrUndefined(fm.chapter),
+      page: toNumberOrUndefined(fm.page),
+      tags: toStringList(fm.tags) ?? undefined,
+      mood: fm.mood !== undefined && fm.mood !== null ? String(fm.mood) : undefined
+    };
+  }
+}
+
+function orderedFields(fields: Record<string, unknown>): Record<string, unknown> {
+  const ordered: Record<string, unknown> = {};
+  for (const key of EXCERPT_FIELD_ORDER) {
+    if (key in fields) ordered[key] = fields[key];
+  }
+  return ordered;
+}
+
+function toNumberOrUndefined(value: unknown): number | undefined {
+  if (typeof value === "number") return value;
+  if (typeof value === "string" && value.trim()) {
+    const parsed = Number(value.trim());
+    return Number.isFinite(parsed) ? parsed : undefined;
+  }
+  return undefined;
+}

@@ -1,0 +1,92 @@
+import type { TFile } from "obsidian";
+
+export const ZHAIZHAI_VIEW_TYPE = "zhaizhai-sidebar";
+
+export type ZhaiZhaiViewMode = "books" | "book-detail" | "excerpts" | "excerpt-detail";
+
+/** 书籍笔记（Books/《书名》.md），字段与 KnowledgeOS 现有格式对齐。 */
+export interface Book {
+  file: TFile;
+  path: string;
+  bookKey: string;
+  name: string;
+  author: string[];
+  description?: string;
+  score?: number;
+  category?: string;
+  source: string[];
+  status?: string;
+  start?: string;
+  cover?: string;
+  excerptCount: number;
+}
+
+/** 新建/编辑书籍的表单输入。 */
+export interface BookInput {
+  name: string;
+  author: string[];
+  description: string;
+  score: string;
+  category: string;
+  source: string[];
+  status: string;
+  start: string;
+  cover: string;
+  bookKey: string;
+}
+
+/** 摘抄卡片（读书卡片/文章摘要_*.md），字段与现有格式对齐。 */
+export interface Excerpt {
+  file: TFile;
+  path: string;
+  created?: string;
+  bookKey?: string;
+  quote?: string;
+  book?: string;
+  insight?: string;
+  chapter?: number;
+  page?: number;
+  tags?: string[];
+  mood?: string;
+}
+
+/** 新建摘抄的表单输入。 */
+export interface ExcerptInput {
+  book: Book;
+  quote: string;
+  chapter: string;
+  page: string;
+  insight: string;
+  tags: string[];
+  mood: string;
+}
+
+export interface ZhaiZhaiSettings {
+  /** 书籍笔记所在目录（默认 Books）。 */
+  booksFolder: string;
+  /** 摘抄卡片所在目录（默认 读书卡片）。 */
+  excerptsFolder: string;
+  /** 心情选项（逗号分隔存储，界面用数组）。 */
+  moods: string[];
+  /** 新建书籍的默认状态。 */
+  defaultStatus: string;
+  /** 摘抄正文是否写入「思考卡片」callout 骨架。 */
+  includeThinkingCallouts: boolean;
+  /** 新书正文是否写入 dataviewjs 读书卡片渲染块。 */
+  includeDataviewSection: boolean;
+  /** 书名是否自动包裹《》。 */
+  wrapNameInBookBrackets: boolean;
+  /** 摘摘主页（书单）对应的笔记文件路径，返回书单时页面跳转到这里（默认藏书阁）。 */
+  homeFile: string;
+  /** AI 教练模型配置。 */
+  aiModel: AiModelConfig;
+}
+
+export type AiRuntime = "openai-compatible" | "ollama" | "lm-studio" | "disabled";
+
+export interface AiModelConfig {
+  runtime: AiRuntime;
+  apiBaseUrl: string;
+  apiKey: string;
+  model: string;
+}

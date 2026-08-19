@@ -1,0 +1,100 @@
+const current = dv.current();
+const currentBookKey = current?.book_key;
+
+if (!currentBookKey) {
+  dv.paragraph("当前页面没有读取到 book_key，请先在 Book 页面 frontmatter 中设置 book_key。");
+} else {
+  const pages = dv.pages('"{{EXCERPTS_FOLDER}}"')
+    .where(p => p.quote && p.book_key && p.book_key === currentBookKey)
+    .array();
+
+  // Fisher-Yates 洗牌：每次渲染随机卡片顺序
+  for (let i = pages.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pages[i], pages[j]] = [pages[j], pages[i]];
+  }
+
+  if (pages.length === 0) {
+    dv.paragraph(`当前 book_key = "${currentBookKey}" 下还没有匹配的读书卡片。`);
+  } else {
+    const container = dv.el("div", "", { cls: "x-card-grid" });
+
+    for (const p of pages) {
+      const moodClass = p.mood ? `x-mood-${String(p.mood).trim()}` : "";
+      const card = container.createEl("article", {
+        cls: `x-card x-card-clickable ${moodClass}`
+      });
+
+      // 点击整张卡片跳转
+      card.addEventListener("click", () => {
+        app.workspace.openLinkText(p.file.path, "", false);
+      });
+
+      const head = card.createEl("div", { cls: "x-card-head" });
+
+      if (p.tags) {
+        head.createEl("div", {
+          cls: "x-tag",
+          text: `# ${p.tags}`
+        });
+      }
+
+      const body = card.createEl("div", { cls: "x-card-body" });
+
+      const lines = String(p.quote)
+        .replace(/。/g, "。\n")
+        .replace(/；/g, "；\n")
+        .replace(/，/g, "，\n");
+
+      body.createEl("div", {
+        cls: "x-quote",
+        text: lines
+      });
+
+      const foot = card.createEl("div", { cls: "x-card-foot" });
+
+      let sourceText = "";
+      if (p.book?.path) {
+        sourceText = `——节选自${p.book.path.split("/").pop().replace(/\.md$/, "")}`;
+      } else if (p.book) {
+        sourceText = `——节选自${String(p.book)}`.replace(/\[\[|\]\]/g, "");
+      }
+
+      if (sourceText) {
+        foot.createEl("div", {
+          cls: "x-source",
+          text: sourceText
+        });
+      }
+
+      if (p.chapter || p.page) {
+        let chapterText = "";
+        let pageText = "";
+
+        if (p.chapter) {
+          chapterText = `第${p.chapter}章`;
+        }
+
+        if (p.page) {
+          pageText = `第${p.page}页`;
+        }
+
+        const metaText = [chapterText, pageText]
+          .filter(Boolean)
+          .join("，");
+
+        foot.createEl("div", {
+          cls: "x-meta",
+          text: metaText
+        });
+      }
+
+      if (p.insight) {
+        foot.createEl("div", {
+          cls: "x-insight",
+          text: `✦ ${p.insight}`
+        });
+      }
+    }
+  }
+}

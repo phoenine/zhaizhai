@@ -1,0 +1,5 @@
+/** 书籍状态选项（与 KnowledgeOS 现有书籍字段兼容，legacy boolean 会归一化）。 */
+export const BOOK_STATUS_OPTIONS = ["在读", "读完", "想读", "搁置"];
+
+/** 书籍正文的「读书卡片」区块标题。 */
+export const BOOK_CARDS_HEADING = "## 读书卡片";

@@ -110,8 +110,7 @@ export class BookService {
       status: input.status.trim() || settings.defaultStatus
     };
     const frontmatter = serializeFrontmatter(orderedFields(fields));
-    const content = await this.app.vault.read(file);
-    await this.app.vault.process(file, () => replaceFrontmatter(content, frontmatter));
+    await this.app.vault.process(file, (data) => replaceFrontmatter(data, frontmatter));
   }
 
   /** 生成摘抄卡片的书签 wikilink，如 [[《书名》]]。 */

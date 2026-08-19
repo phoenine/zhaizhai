@@ -89,8 +89,7 @@ export class ExcerptService {
 
   /** 把思考卡片写回摘抄笔记正文（保留 frontmatter）。 */
   async writeThinkingCard(file: TFile, card: ThinkingCard): Promise<void> {
-    const content = await this.app.vault.read(file);
-    await this.app.vault.process(file, () => replaceThinkingCard(content, card));
+    await this.app.vault.process(file, (data) => replaceThinkingCard(data, card));
   }
 
   /** 更新摘抄的 quote / insight（写回 frontmatter，保留其他字段与正文）。 */
@@ -103,8 +102,7 @@ export class ExcerptService {
       insight: updates.insight.trim()
     };
     const frontmatter = serializeFrontmatter(orderedFields(fields));
-    const content = await this.app.vault.read(file);
-    await this.app.vault.process(file, () => replaceFrontmatter(content, frontmatter));
+    await this.app.vault.process(file, (data) => replaceFrontmatter(data, frontmatter));
   }
 
   /** 生成唯一的摘抄文件名：文章摘要_YYYY-MM-DD-HH-mm-ss.md。 */

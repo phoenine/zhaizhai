@@ -1,8 +1,9 @@
-import { App, Modal, Notice, Setting } from "obsidian";
+import { Modal, Notice, Setting } from "obsidian";
 import { BOOK_STATUS_OPTIONS } from "../constants";
 import type ZhaiZhaiPlugin from "../main";
 import type { Book, BookInput } from "../types";
 import { todaySlash } from "../utils/date";
+import { formSection, splitList } from "../utils/form";
 
 /** 新建 / 编辑书籍的表单。 */
 export class BookFormModal extends Modal {
@@ -29,7 +30,6 @@ export class BookFormModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     this.modalEl.addClass("zhaizhai-modal");
-    contentEl.addClass("zz-book-form");
     const existing = this.existing;
 
     const basicSection = formSection(contentEl, "基本信息", "记录书名、作者与内容简介");
@@ -172,16 +172,4 @@ export class BookFormModal extends Modal {
   onClose(): void {
     this.contentEl.empty();
   }
-}
-
-function splitList(value: string): string[] {
-  return value.split(/[,，]/).map((item) => item.trim()).filter(Boolean);
-}
-
-function formSection(parent: HTMLElement, title: string, description: string): HTMLElement {
-  const section = parent.createDiv({ cls: "zz-form-section" });
-  const header = section.createDiv({ cls: "zz-form-section-header" });
-  header.createDiv({ text: title, cls: "zz-form-section-title" });
-  header.createDiv({ text: description, cls: "zz-form-section-desc" });
-  return section;
 }

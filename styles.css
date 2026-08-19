@@ -935,7 +935,7 @@
   color: var(--text-muted);
 }
 
-/* ===== 思考卡片（面板 + 表单共用） ===== */
+/* ===== 思考卡片（侧边栏） ===== */
 
 .zz-thinking-panel {
   background: color-mix(in srgb, var(--interactive-accent) 4%, var(--background-secondary));
@@ -1456,12 +1456,12 @@
 
 .zhaizhai-modal .setting-item-control > input,
 .zhaizhai-modal .setting-item-control > select,
-.zhaizhai-modal .setting-item-control > textarea,
-.zhaizhai-modal .zz-thinking-field textarea {
+.zhaizhai-modal .setting-item-control > textarea {
   background: var(--background-primary);
   border: 1px solid var(--zz-border-soft);
   border-radius: 8px;
   box-shadow: none;
+  box-sizing: border-box;
   color: var(--zz-form-text);
   font-family: inherit;
   font-size: 13px;
@@ -1472,10 +1472,13 @@
   width: 100%;
 }
 
-.zhaizhai-modal .setting-item-control > textarea,
-.zhaizhai-modal .zz-thinking-field textarea {
+.zhaizhai-modal .setting-item-control > textarea {
   min-height: 72px;
   resize: vertical;
+}
+
+.zhaizhai-modal .setting-item-control > textarea.zz-textarea-compact {
+  min-height: 48px;
 }
 
 .zhaizhai-modal :is(input, select, textarea):focus,
@@ -1532,40 +1535,6 @@
 .zz-modal-btn-primary:hover {
   background: color-mix(in srgb, var(--zz-accent) 88%, #000);
   border-color: color-mix(in srgb, var(--zz-accent) 88%, #000);
-}
-
-.zz-thinking-section {
-  gap: 12px;
-  padding-bottom: 14px;
-  padding-top: 13px;
-}
-
-.zz-excerpt-form .zz-thinking-head {
-  align-items: flex-start;
-  border-bottom: 1px solid var(--zz-border-soft);
-  flex-direction: column;
-  gap: 2px;
-  padding-bottom: 11px;
-}
-
-.zz-excerpt-form .zz-thinking-title {
-  color: var(--zz-form-text);
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 19px;
-}
-
-.zz-excerpt-form .zz-thinking-label {
-  color: var(--zz-form-text);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.zz-thinking-sub {
-  color: var(--zz-form-muted);
-  font-size: 11.5px;
-  line-height: 16px;
 }
 
 /* ===== 设置页 ===== */

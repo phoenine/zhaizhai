@@ -1,6 +1,7 @@
 import { Modal, Notice, Setting } from "obsidian";
 import type ZhaiZhaiPlugin from "../main";
 import type { Book, ExcerptInput } from "../types";
+import { formSection, splitList } from "../utils/form";
 
 /** 新建摘抄的表单：摘抄 + 元数据（思考卡片留待摘抄详情里再填）。 */
 export class ExcerptFormModal extends Modal {
@@ -24,10 +25,9 @@ export class ExcerptFormModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     this.modalEl.addClass("zhaizhai-modal");
-    contentEl.addClass("zz-excerpt-form");
     const books = this.plugin.books.listBooks();
 
-    const sourceSection = formSection(contentEl, "摘抄来源", "选择书籍并记录原文");
+    const sourceSection = formSection(contentEl, "摘抄来源", "选择书籍，记录原文和第一反应");
 
     new Setting(sourceSection)
       .setName("书籍")
@@ -54,7 +54,17 @@ export class ExcerptFormModal extends Modal {
         text.inputEl.placeholder = "把书中最打动你的那句话摘抄到这里…";
       });
 
-    const detailsSection = formSection(contentEl, "补充信息", "为摘抄添加位置、感悟与标签");
+    new Setting(sourceSection)
+      .setName("个人感悟")
+      .setDesc("一句话感悟，会显示在摘抄卡片底部。")
+      .addTextArea((text) => {
+        this.insightEl = text.inputEl;
+        text.inputEl.rows = 2;
+        text.inputEl.addClass("zz-textarea-compact");
+        text.inputEl.placeholder = "可选，写下你的第一反应";
+      });
+
+    const detailsSection = formSection(contentEl, "补充信息", "为摘抄添加位置与标签");
 
     new Setting(detailsSection)
       .setName("章节")
@@ -72,15 +82,6 @@ export class ExcerptFormModal extends Modal {
         this.pageEl.type = "number";
         this.pageEl.min = "0";
         text.inputEl.placeholder = "可选，如 23";
-      });
-
-    new Setting(detailsSection)
-      .setName("个人感悟")
-      .setDesc("一句话感悟，会显示在摘抄卡片底部。")
-      .addTextArea((text) => {
-        this.insightEl = text.inputEl;
-        text.inputEl.rows = 2;
-        text.inputEl.placeholder = "可选，写下你的第一反应";
       });
 
     new Setting(detailsSection)
@@ -143,16 +144,4 @@ export class ExcerptFormModal extends Modal {
   onClose(): void {
     this.contentEl.empty();
   }
-}
-
-function splitList(value: string): string[] {
-  return value.split(/[,，]/).map((item) => item.trim()).filter(Boolean);
-}
-
-function formSection(parent: HTMLElement, title: string, description: string): HTMLElement {
-  const section = parent.createDiv({ cls: "zz-form-section" });
-  const header = section.createDiv({ cls: "zz-form-section-header" });
-  header.createDiv({ text: title, cls: "zz-form-section-title" });
-  header.createDiv({ text: description, cls: "zz-form-section-desc" });
-  return section;
 }

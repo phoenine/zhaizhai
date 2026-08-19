@@ -12,7 +12,7 @@ interface FilterFocusTarget {
   caret: number;
 }
 
-/** 摘摘侧边栏：书单 → 书籍详情 / 全部摘抄，摘抄可展开就地编辑思考卡片。 */
+/** 摘摘侧边栏：书单 → 书籍详情 / 全部摘抄 / 摘抄详情（思考卡片在详情里编辑）。 */
 export class ZhaiZhaiSidebarView extends ItemView {
   private mode: ZhaiZhaiViewMode = "books";
   private selectedBookKey: string | null = null;
@@ -23,7 +23,7 @@ export class ZhaiZhaiSidebarView extends ItemView {
   /** 上次跟随的活动文件路径：切换文件时才重新路由。 */
   private lastFollowedPath: string | null = null;
 
-  /** 展开思考面板的摘抄路径。 */
+  /** 列表里展开「编辑摘抄」（quote / insight）的路径。 */
   private expandedExcerptPath: string | null = null;
   /** 正在「编辑态」展示思考卡片的摘抄路径（其余为展示态）。 */
   private editingThinkingPath: string | null = null;
@@ -557,11 +557,11 @@ export class ZhaiZhaiSidebarView extends ItemView {
       text(head, tags.length > 0 ? `# ${tags.join("  #")}` : "摘抄", "zz-meta");
     }
     const headRight = row(head, "zz-excerpt-head-right");
-    const expandBtn = headRight.createEl("button", { cls: "zz-ai-icon-btn", attr: { "aria-label": "展开思考卡片", title: "展开思考卡片" } });
+    const expandBtn = headRight.createEl("button", { cls: "zz-ai-icon-btn", attr: { "aria-label": "编辑摘抄", title: "编辑摘抄" } });
     setIcon(expandBtn, "pencil");
     expandBtn.addEventListener("click", (event) => {
       event.stopPropagation();
-      this.toggleThinking(excerpt);
+      this.toggleExcerptEditor(excerpt);
     });
     if (this.expandedExcerptPath === excerpt.path) {
       expandBtn.addClass("is-active");
@@ -589,9 +589,9 @@ export class ZhaiZhaiSidebarView extends ItemView {
     }
   }
 
-  // ============ 思考卡片（展开编辑） ============
+  // ============ 摘抄卡片展开编辑（quote / insight） ============
 
-  private toggleThinking(excerpt: Excerpt): void {
+  private toggleExcerptEditor(excerpt: Excerpt): void {
     if (this.expandedExcerptPath === excerpt.path) {
       this.expandedExcerptPath = null;
       this.excerptDrafts.delete(excerpt.path);
@@ -605,7 +605,7 @@ export class ZhaiZhaiSidebarView extends ItemView {
     this.render();
   }
 
-  /** 异步加载摘抄的思考卡片到草稿（同一路径只加载一次）。 */
+  /** 异步加载摘抄的思考卡片到草稿。失败时提示并落入空卡，避免一直停在加载中。 */
   private loadThinkingDraft(excerpt: Excerpt): void {
     if (this.thinkingLoading.has(excerpt.path)) return;
     this.thinkingLoading.add(excerpt.path);
@@ -613,6 +613,13 @@ export class ZhaiZhaiSidebarView extends ItemView {
       if (!this.thinkingDrafts.has(excerpt.path)) {
         this.thinkingDrafts.set(excerpt.path, card);
       }
+    }).catch((error) => {
+      new Notice(`思考卡片加载失败：${error instanceof Error ? error.message : String(error)}`);
+      if (!this.thinkingDrafts.has(excerpt.path)) {
+        this.thinkingDrafts.set(excerpt.path, { ...EMPTY_THINKING_CARD });
+      }
+    }).finally(() => {
+      this.thinkingLoading.delete(excerpt.path);
       this.render();
     });
   }
@@ -686,8 +693,6 @@ export class ZhaiZhaiSidebarView extends ItemView {
         const aiBtn = fieldHead.createEl("button", { cls: "zz-ai-icon-btn", attr: { "aria-label": "推荐类比", title: "推荐类比" } });
         setIcon(aiBtn, "sparkles");
         aiBtn.addEventListener("click", () => void this.requestAnalogies(excerpt, draft));
-      }
-      if (field.key === "analogy") {
         this.renderAiSuggestion(fieldRow, excerpt);
       }
       const textarea = fieldRow.createEl("textarea");
@@ -820,10 +825,7 @@ export class ZhaiZhaiSidebarView extends ItemView {
       return;
     }
     await this.plugin.excerpts.writeThinkingCard(excerpt.file, draft);
-    // 保留草稿：摘抄详情视图直接显示保存后的内容，列表视图收起面板。
     this.thinkingDrafts.set(excerpt.path, { ...draft });
-    this.thinkingLoading.delete(excerpt.path);
-    this.expandedExcerptPath = null;
     this.editingThinkingPath = null;
     new Notice("思考卡片已保存");
     this.render();
